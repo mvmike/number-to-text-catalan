@@ -25,12 +25,18 @@ class Tens(
 ) {
 
     fun get() = when {
-        number <= N_20.value -> getStringLiteral(number, N_0, N_20)
-        number <= N_30.value -> N_20.literal + DASH + AND + DASH + getStringLiteral(number.modOfTen(), N_0, N_9)
-        else -> arrayOf(N_90, N_80, N_70, N_60, N_50, N_40, N_30)
-            .firstOrNull { number >= it.value }
-            ?.toFormattedString()
-            ?: EMPTY
+        number <= N_20.value -> {
+            getStringLiteral(number, N_0, N_20)
+        }
+        number <= N_30.value -> {
+            N_20.literal + DASH + AND + DASH + getStringLiteral(number.modOfTen(), N_0, N_9)
+        }
+        else -> {
+            arrayOf(N_90, N_80, N_70, N_60, N_50, N_40, N_30)
+                .firstOrNull { number >= it.value }
+                ?.toFormattedString()
+                ?: EMPTY
+        }
     }
 
     private fun NumberLiteral.toFormattedString() = when {
